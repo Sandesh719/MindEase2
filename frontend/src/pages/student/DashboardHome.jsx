@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { useOutletContext, useNavigate, useParams } from "react-router-dom";
+import { useOutletContext, useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import api from "../../lib/api";
@@ -142,7 +142,7 @@ const MoodCheckinModal = ({ isOpen, onClose, onSubmit }) => {
 };
 
 export default function DashboardHome() {
-  const { studentId } = useParams();
+  const { studentId } = useOutletContext();
   const navigate = useNavigate();
   
   // State for mood check-ins

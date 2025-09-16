@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useLocation, Outlet } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import {
   IconBrandTabler,
   IconSettings,
@@ -62,13 +62,12 @@ export function Sidebar({ open, setOpen, children }) {
   // Scroll functions
   const scrollContent = (direction) => {
     if (contentRef.current) {
-      const scrollAmount = 100; // Adjust scroll speed as needed
+      const scrollAmount = 100;
       contentRef.current.scrollBy({
         top: direction === 'down' ? scrollAmount : -scrollAmount,
         behavior: 'smooth'
       });
       
-      // Continue scrolling if mouse is still over the indicator
       scrollTimeoutRef.current = setTimeout(() => {
         scrollContent(direction);
       }, 100);
@@ -86,7 +85,6 @@ export function Sidebar({ open, setOpen, children }) {
     const contentElement = contentRef.current;
     if (contentElement) {
       contentElement.addEventListener('scroll', checkScrollPosition);
-      // Initial check
       setTimeout(checkScrollPosition, 100);
       
       return () => {
@@ -108,7 +106,7 @@ export function Sidebar({ open, setOpen, children }) {
   }, []);
 
   return (
-    <div className="flex h-screen w-full bg-white relative">
+    <>
       {/* Mobile overlay */}
       <AnimatePresence>
         {open && (
@@ -182,12 +180,7 @@ export function Sidebar({ open, setOpen, children }) {
       >
         {open ? <IconX className="h-5 w-5" /> : <IconMenu2 className="h-5 w-5" />}
       </button>
-
-      {/* Main Content */}
-      <div className="flex-1 min-w-0 overflow-auto bg-white transition-all duration-300">
-        <Outlet />
-      </div>
-    </div>
+    </>
   );
 }
 
@@ -267,6 +260,7 @@ export const LogoIcon = () => {
 export function SidebarDemo({ role, id }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const params = useParams();
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {
@@ -291,7 +285,6 @@ export function SidebarDemo({ role, id }) {
     { label: "Take Tests", href: `/student/${id}/tests`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> },
     { label: "My Reports", href: `/student/${id}/reports`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> },
     { label: "Resources", href: `/${role}/${id}/resources`, icon: <IconBooks className="h-5 w-5 shrink-0" /> },
-    //{ label: "Progress", href: `/${role}/${id}/progress`, icon: <IconChartLine className="h-5 w-5 shrink-0" /> },
     { label: "Music Therapy", href: `/${role}/${id}/music`, icon: <IconChartLine className="h-5 w-5 shrink-0" /> }
   ];
 
@@ -300,17 +293,12 @@ export function SidebarDemo({ role, id }) {
     { label: "My Availability", href: `/counsellor/${id}/slots`, icon: <IconCalendar className="h-5 w-5 shrink-0" /> },
     { label: "Appointments", href: `/counsellor/${id}/appointments`, icon: <IconHeartbeat className="h-5 w-5 shrink-0" /> },
     { label: "Student Reports", href: `/counsellor/${id}/students`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> },
-    { label: "Analysis", href: `/counsellor/${id}/analysis`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> }
+    { label: "Analysis", href: `/counsellor/${id}/analysis`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> },
+    { label: "Make Volunteer", href: `/counsellor/${id}/volunteer`, icon: <IconUserBolt className="h-5 w-5 shrink-0" /> }
   ];
 
-  //const wellnessLinks = [
-  //  { label: "Resources", href: `/${role}/${id}/resources`, icon: <IconBooks className="h-5 w-5 shrink-0" /> },
-  //  //{ label: "Progress", href: `/${role}/${id}/progress`, icon: <IconChartLine className="h-5 w-5 shrink-0" /> },
-  //  { label: "Music Therapy", href: `/${role}/${id}/music`, icon: <IconChartLine className="h-5 w-5 shrink-0" /> }
-  //];
 
   const bottomLinks = [
-    //{ label: "Settings", href: "/settings", icon: <IconSettings className="h-5 w-5 shrink-0" /> },
     { label: "Logout", href: "#", icon: <IconLogout className="h-5 w-5 shrink-0" /> }
   ];
 
